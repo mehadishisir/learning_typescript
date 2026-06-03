@@ -1,39 +1,55 @@
- 
- type studentUniqueInfo={
-    hasCar:boolean,
-    hasPhone:boolean,
- }
- 
- const addStudentToDatabase=<T extends{ id:number,name:string,studentUniqueInfo:studentUniqueInfo}
- >(studentInfo:T)=>{
-    return{
-        course:"Computer Science",
-        ...studentInfo
-    }
+type StudentUniqueInfo = {
+  hasCar: boolean;
+  hasPhone: boolean;
+};
 
- }
+type BaseStudent = {
+  id: number;
+  name: string;
+  studentUniqueInfo: StudentUniqueInfo;
+};
 
- const student1=addStudentToDatabase({
-    name:"John Doe",
-    age:22,
-    grade:"A"
- })
- const student2=addStudentToDatabase({
-    name:"Jane Smith",
-    age:21,
-    grade:"B"
- })
+const addStudentToDatabase = <T extends BaseStudent>(
+  studentInfo: T
+) => {
+  return {
+    course: "Computer Science",
+    ...studentInfo,
+  };
+};
 
-    console.log(student1); // Output: { course: "Computer Science", name: "John Doe", age: 22, grade: "A" }
-    console.log(student2);
+const student1 = addStudentToDatabase({
+  id: 1,
+  name: "John Doe",
+  age: 22,
+  grade: "A",
+  studentUniqueInfo: {
+    hasCar: false,
+    hasPhone: true,
+  },
+});
 
-    const newStudent =addStudentToDatabase({
-        headphone:"Sony WH-1000XM4",
-        id:123,
-        name:"Mehadi",
-        studentUniqueInfo:{
-            hasCar:true,
-            hasPhone:true
-        }
-    })
-    console.log(newStudent); // Output: { course: "Computer Science", headphone: "Sony WH-1000XM4", id: 123, name: "Mehadi" }
+const student2 = addStudentToDatabase({
+  id: 2,
+  name: "Jane Smith",
+  age: 21,
+  grade: "B",
+  studentUniqueInfo: {
+    hasCar: true,
+    hasPhone: true,
+  },
+});
+
+const newStudent = addStudentToDatabase({
+  id: 123,
+  name: "Mehadi",
+  headphone: "Sony WH-1000XM4",
+  studentUniqueInfo: {
+    hasCar: true,
+    hasPhone: true,
+  },
+});
+
+console.log(student1);
+console.log(student2);
+console.log(newStudent);
